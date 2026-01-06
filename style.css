@@ -1,0 +1,96 @@
+.main-layout {
+    display: flex;
+    height: 100vh;
+    width: 100vw;
+}
+
+/* LEFT 30% */
+.app-container {
+    width: 30%;
+    min-width: 340px;
+    padding: 25px;
+    overflow-y: auto;
+}
+
+/* RIGHT 70% */
+#map {
+    width: 70%;
+    height: 100vh;
+    border-radius: 0;
+}
+
+/* ---------- GLOBAL ---------- */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f2f4f8;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* ---------- HEADINGS ---------- */
+h1 {
+    margin: 0 0 6px 0;
+    font-size: 22px;
+}
+
+p {
+    margin: 0 0 20px 0;
+    color: #555;
+    font-size: 14px;
+}
+
+/* ---------- FORM ---------- */
+label {
+    display: block;
+    margin-top: 12px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 9px;
+    margin-top: 6px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+}
+
+input:focus,
+select:focus {
+    outline: none;
+    border-color: #007bff;
+}
+
+/* ---------- BUTTONS ---------- */
+button {
+    width: 100%;
+    padding: 11px;
+    margin-top: 15px;
+    background: #007bff;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+button:hover {
+    background: #0056b3;
+}
+
+/* ---------- RESULT ---------- */
+.result {
+    margin-top: 15px;
+    font-size: 14px;
+    line-height: 1.6;
+}

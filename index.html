@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Smart Commute Planner</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- External CSS -->
+    <link rel="stylesheet" href="style.css" />
+
+    <!-- Leaflet (OpenStreetMap) -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+
+<body>
+
+    <div class="main-layout">
+
+        <!-- LEFT PANEL (30%) -->
+        <div class="app-container">
+            <h1>🚦 Smart Commute Planner</h1>
+            <p>Reach on time. Every day.</p>
+
+            <label>Start Location</label>
+            <input type="text" id="start" placeholder="Eg: Hitech City Hyderabad" />
+
+            <label>Destination</label>
+            <input type="text" id="destination" placeholder="Eg: Vizag" />
+
+            <label>Arrival Date & Time</label>
+            <input type="datetime-local" id="arrivalDateTime" />
+
+            <!-- STOPS -->
+            <label>Stops / Breaks (minutes)</label>
+            <input type="number" id="stopTime" placeholder="Eg: 30 (lunch / break)" />
+
+            <button onclick="calculateTime()">Calculate Start Time</button>
+            <button onclick="saveSchedule()">Save Daily Reminder</button>
+
+            <div class="result" id="result"></div>
+        </div>
+
+        <!-- RIGHT PANEL (MAP 70%) -->
+        <div id="map"></div>
+
+    </div>
+
+    <!-- JS FILES -->
+    <script src="js/geo.js"></script>
+    <script src="js/routing.js"></script>
+    <script src="js/timeUtils.js"></script>
+    <script src="js/main.js"></script>
+
+</body>
+
+
+</html>
