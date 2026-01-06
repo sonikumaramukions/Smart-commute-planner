@@ -1,96 +1,140 @@
-.main-layout {
-    display: flex;
-    height: 100vh;
-    width: 100vw;
-}
-
-/* LEFT 30% */
-.app-container {
-    width: 30%;
-    min-width: 340px;
-    padding: 25px;
-    overflow-y: auto;
-}
-
-/* RIGHT 70% */
-#map {
-    width: 70%;
-    height: 100vh;
-    border-radius: 0;
-}
-
-/* ---------- GLOBAL ---------- */
-* {
-    box-sizing: border-box;
+html,
+body {
+  height: 100%;
+  width: 100%;
 }
 
 body {
-    margin: 0;
-    font-family: Arial, Helvetica, sans-serif;
-    background: #f2f4f8;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    min-height: 100vh;
+  margin: 0;
 }
 
-/* ---------- HEADINGS ---------- */
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #f2f4f8;
+}
+
+.main-layout {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+#map {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: #e5e5e5;
+}
+
+.app-container {
+  position: absolute;
+  top: 24px;
+  left: 24px;
+  width: 360px;
+  max-height: calc(100vh - 48px);
+  padding: 22px;
+
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+
+  border-radius: 16px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+
+  z-index: 10;
+  overflow-y: auto;
+}
+
 h1 {
-    margin: 0 0 6px 0;
-    font-size: 22px;
+  margin: 0 0 6px 0;
+  font-size: 22px;
 }
 
 p {
-    margin: 0 0 20px 0;
-    color: #555;
-    font-size: 14px;
+  margin: 0 0 20px 0;
+  color: #555;
+  font-size: 14px;
 }
 
-/* ---------- FORM ---------- */
 label {
-    display: block;
-    margin-top: 12px;
-    font-weight: bold;
-    font-size: 14px;
+  display: block;
+  margin-top: 14px;
+  font-weight: bold;
+  font-size: 14px;
 }
 
 input,
 select {
-    width: 100%;
-    padding: 9px;
-    margin-top: 6px;
-    border-radius: 5px;
-    border: 1px solid #ccc;
-    font-size: 14px;
+  width: 100%;
+  padding: 10px 12px;
+  margin-top: 6px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+  transition: border-color 0.2s, box-shadow 0.2s;
 }
 
 input:focus,
 select:focus {
-    outline: none;
-    border-color: #007bff;
+  outline: none;
+  border-color: #007bff;
+  box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.15);
 }
 
-/* ---------- BUTTONS ---------- */
 button {
-    width: 100%;
-    padding: 11px;
-    margin-top: 15px;
-    background: #007bff;
-    color: #ffffff;
-    border: none;
-    border-radius: 6px;
-    cursor: pointer;
-    font-size: 14px;
-    font-weight: bold;
+  width: 100%;
+  padding: 12px;
+  margin-top: 16px;
+  background: #007bff;
+  color: #ffffff;
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: bold;
+  transition: background 0.2s, transform 0.1s;
 }
 
 button:hover {
-    background: #0056b3;
+  background: #0056b3;
 }
 
-/* ---------- RESULT ---------- */
+button:active {
+  transform: scale(0.98);
+}
+
 .result {
-    margin-top: 15px;
-    font-size: 14px;
-    line-height: 1.6;
+  margin-top: 16px;
+  font-size: 14px;
+  line-height: 1.6;
+  background: #f7f9fc;
+  padding: 12px;
+  border-radius: 10px;
+}
+
+.app-container::-webkit-scrollbar {
+  width: 6px;
+}
+
+.app-container::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 10px;
+}
+
+@media (max-width: 600px) {
+  .app-container {
+    width: calc(100% - 24px);
+    left: 12px;
+    right: 12px;
+    top: auto;
+    bottom: 12px;
+    max-height: 70vh;
+  }
 }
